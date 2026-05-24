@@ -1,0 +1,47 @@
+version: '3'
+
+services:
+
+  worker-0:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+
+    ports:
+      - "8001:8001"
+    
+    environment:
+      - OLLAMA_HOST=host.docker.internal
+
+  worker-1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+
+    ports:
+      - "8002:8001"
+    
+    environment:
+      - OLLAMA_HOST=host.docker.internal
+
+  worker-2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+
+    ports:
+      - "8003:8001"
+    
+    environment:
+      - OLLAMA_HOST=host.docker.internal
+
+  worker-3:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+
+    ports:
+      - "8004:8001"
+    
+    environment:
+      - OLLAMA_HOST=host.docker.internal

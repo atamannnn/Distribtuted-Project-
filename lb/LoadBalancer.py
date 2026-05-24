@@ -1,5 +1,9 @@
 from typing import List
 
+from requests import request
+
+from workers import worker
+
 
 class RoundRobinBalancer:
     def __init__(self, workers: List):
@@ -32,4 +36,11 @@ class RoundRobinBalancer:
         Dispatch request to selected worker.
         """
         worker = self.get_next_worker()
+        print(
+        f"[LoadBalancer] Routing Request "
+        f"#{request.id} to Worker {worker.id}"
+    )
         return worker.process(request)
+    
+    
+   
